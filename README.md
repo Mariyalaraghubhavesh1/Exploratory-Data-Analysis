@@ -40,3 +40,7 @@ Outputs are saved in `outputs/`. The dataset is loaded from scikit-learn, so no 
 
 ## Important note
 This repository contains an educational analysis, not a production quality-control system. Conclusions should be interpreted in the context of this small, curated dataset.
+
+## Notebook and interview preparation
+- **Jupyter notebook:** `notebooks/01_exploratory_data_analysis.ipynb`
+- **Interview / viva questions:** `docs/INTERVIEW_QA.md`
