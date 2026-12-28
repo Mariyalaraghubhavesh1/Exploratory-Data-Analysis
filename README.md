@@ -101,3 +101,7 @@ See [Interview and Viva Questions](docs/INTERVIEW_QA.md) for concise explanation
 ## License
 
 This repository is provided for educational and portfolio purposes.
+
+## Portfolio overview
+
+See [PORTFOLIO.md](PORTFOLIO.md) for the central index of all four Data Science projects.
