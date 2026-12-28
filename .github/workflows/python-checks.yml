@@ -5,12 +5,20 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install project dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Compile Python source
         run: python -m compileall -q src
+      - name: Run complete EDA workflow
+        run: python src/eda.py
+      - name: Verify expected outputs
+        run: python -c "from pathlib import Path; required=['descriptive_statistics.csv','class_counts.csv','class_distribution.png','feature_distributions.png','correlation_heatmap.png','eda_summary.txt']; missing=[x for x in required if not (Path('outputs')/x).is_file()]; assert not missing, f'Missing outputs: {missing}'; print('All EDA outputs generated')"
       - name: Validate notebook JSON
         run: python -c "import json, pathlib; [json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('notebooks').glob('*.ipynb')]; print('Notebook JSON valid')"
