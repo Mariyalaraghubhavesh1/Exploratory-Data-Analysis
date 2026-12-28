@@ -1,46 +1,103 @@
 # Exploratory Data Analysis — Wine Dataset
 
-A reproducible EDA project using the built-in scikit-learn Wine dataset. It demonstrates data inspection, quality checks, descriptive statistics, univariate analysis, correlation analysis, and feature relationships.
+A reproducible exploratory data analysis (EDA) project using the **Wine recognition dataset** bundled with scikit-learn. The project examines data structure, quality, distributions, class-level patterns, correlations, and IQR-based outlier flags.
 
-## Objectives
-- Inspect dataset shape, feature types, missing values, and duplicates.
-- Summarize feature distributions and class balance.
-- Explore correlations and class-wise patterns.
-- Export clean charts and a text summary for review.
+**Author:** Mariyala Raghubhavesh  
+**Language:** Python  
+**Project type:** Data Analysis / Exploratory Data Analysis
 
-## Tech stack
-Python 3.10+, pandas, NumPy, Matplotlib, Seaborn, scikit-learn.
+## Project goals
 
-## Quick start
+- Understand the dataset dimensions, data types, and descriptive statistics.
+- Check missing values and duplicate records.
+- Visualize the distribution of the three wine classes.
+- Explore numerical feature distributions and skewness.
+- Identify strong pairwise correlations without interpreting them as causation.
+- Compare feature means across wine classes.
+- Screen for potential outliers using the interquartile range (IQR).
+- Export reusable charts, tables, and a text summary.
+
+## Dataset
+
+The project uses `sklearn.datasets.load_wine`, so a separate dataset download is not required.
+
+- **178** observations
+- **13** numeric input features
+- **3** target classes
+- **0** missing values in the bundled dataset
+
+The dataset is small and curated. Findings should not be generalized to all wines or treated as a production quality-control system.
+
+## Technology stack
+
+Python 3.10+, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Jupyter Notebook.
+
+## Run locally
+
 ```bash
+git clone https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis.git
+cd Exploratory-Data-Analysis
+
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
 pip install -r requirements.txt
 python src/eda.py
 ```
 
-Outputs are saved in `outputs/`. The dataset is loaded from scikit-learn, so no manual download is required.
+To run the full notebook, open `notebooks/01_exploratory_data_analysis.ipynb` in Jupyter or upload it to Google Colab, then run the cells from top to bottom.
 
-## Project structure
+## Repository structure
+
+```text
+Exploratory-Data-Analysis/
+├── docs/
+│   └── INTERVIEW_QA.md
+├── notebooks/
+│   └── 01_exploratory_data_analysis.ipynb
+├── src/
+│   └── eda.py
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
-.
-├── src/eda.py
-├── outputs/              # generated on first run
-├── requirements.txt
-└── README.md
-```
+
+## Outputs
+
+Running the notebook or script creates an `outputs/` folder containing analysis artifacts such as:
+
+- Descriptive statistics and class-count CSV files
+- Class-wise feature means and correlation matrix
+- Class distribution and feature distribution charts
+- Correlation heatmap and alcohol-by-class boxplot
+- Text-based EDA summary
+
+Generated outputs are excluded from Git by `.gitignore`; run the analysis to reproduce them.
 
 ## Methodology
-1. Load the Wine classification dataset.
-2. Build a pandas DataFrame with readable target labels.
-3. Run structural, quality, and statistical checks.
-4. Generate class distribution, feature distributions, and correlation heatmap.
-5. Save a concise report and plots.
 
-## Important note
-This repository contains an educational analysis, not a production quality-control system. Conclusions should be interpreted in the context of this small, curated dataset.
+1. Load the Wine dataset from scikit-learn.
+2. Inspect records, dimensions, feature types, and summary statistics.
+3. Evaluate missingness and duplicate records.
+4. Analyze target balance and feature distributions.
+5. Explore Pearson correlations and class-wise feature means.
+6. Screen numerical features for IQR-based outlier flags.
+7. Export charts and summary tables for review.
 
-## Notebook and interview preparation
-- **Jupyter notebook:** `notebooks/01_exploratory_data_analysis.ipynb`
-- **Interview / viva questions:** `docs/INTERVIEW_QA.md`
+## Important interpretation notes
+
+- Correlation indicates association, not causation.
+- IQR outlier flags are candidates for investigation, not automatic deletion instructions.
+- This repository is an EDA project; it does not claim to be a trained or deployed prediction model.
+- Run the notebook in your own environment to reproduce the outputs.
+
+## Interview preparation
+
+See [Interview and Viva Questions](docs/INTERVIEW_QA.md) for concise explanations of the methods, findings, and limitations.
+
+## License
+
+This repository is provided for educational and portfolio purposes.
