@@ -1,5 +1,7 @@
 # Exploratory Data Analysis — Wine Dataset
 
+[![Python project checks](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml/badge.svg)](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml) · [Source code](src/eda.py) · [Notebook](notebooks/01_exploratory_data_analysis.ipynb) · [Interview Q&A](docs/INTERVIEW_QA.md)
+
 A reproducible exploratory data analysis (EDA) project using the **Wine recognition dataset** bundled with scikit-learn. The project examines data structure, quality, distributions, class-level patterns, correlations, and IQR-based outlier flags.
 
 **Author:** Mariyala Raghubhavesh  
