@@ -107,3 +107,7 @@ This repository is provided for educational and portfolio purposes.
 ## Portfolio overview
 
 See [PORTFOLIO.md](PORTFOLIO.md) for the central index of all four Data Science projects.
+
+## Automated reproducibility and output artifacts
+
+The GitHub Actions workflow runs the complete EDA script on every push and pull request, verifies the expected CSV, text, and PNG outputs, and uploads the generated `outputs/` directory as an Actions artifact named `eda-analysis-outputs`. Open the [Actions workflow](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml), select a successful run, and download the artifact from its **Artifacts** section.
