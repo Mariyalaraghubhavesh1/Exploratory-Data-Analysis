@@ -17,5 +17,15 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Compile source
         run: python -m compileall -q src
+      - name: Run complete EDA analysis
+        run: python src/eda.py
+      - name: Validate generated outputs
+        run: python -c "from pathlib import Path; p=Path('outputs'); required=['descriptive_statistics.csv','class_counts.csv','class_distribution.png','feature_distributions.png','correlation_heatmap.png','eda_summary.txt']; missing=[x for x in required if not (p/x).is_file()]; assert not missing, f'Missing outputs: {missing}'; print(f'Validated {len(required)} generated artifacts')"
       - name: Validate notebooks
         run: python -c "import json,pathlib; files=list(pathlib.Path('notebooks').glob('*.ipynb')); assert files, 'No notebooks found'; [json.loads(p.read_text(encoding='utf-8')) for p in files]; print(f'Validated {len(files)} notebook(s)')"
+      - name: Upload reproducible analysis outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: eda-analysis-outputs
+          path: outputs/
+          if-no-files-found: error
