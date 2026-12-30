@@ -1,8 +1,8 @@
 # Exploratory Data Analysis — Wine Dataset
 
-[![Python project checks](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml/badge.svg)](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml) · [Source code](src/eda.py) · [Notebook](notebooks/01_exploratory_data_analysis.ipynb) · [Interview Q&A](docs/INTERVIEW_QA.md)
+[![Python project checks](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml/badge.svg)](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml) · [Source code](src/eda.py) · [Notebook](notebooks/01_exploratory_data_analysis.ipynb) · [Interview Q&A](docs/INTERVIEW_QA.md) · [MIT License](LICENSE)
 
-A reproducible exploratory data analysis (EDA) project using the **Wine recognition dataset** bundled with scikit-learn. The project examines data structure, quality, distributions, class-level patterns, correlations, and IQR-based outlier flags.
+A reproducible exploratory data analysis (EDA) project using the **Wine recognition dataset** bundled with scikit-learn. It examines data structure, quality, distributions, class-level patterns, correlations, and IQR-based outlier flags.
 
 **Author:** Mariyala Raghubhavesh  
 **Language:** Python  
@@ -10,7 +10,7 @@ A reproducible exploratory data analysis (EDA) project using the **Wine recognit
 
 ## Project goals
 
-- Understand the dataset dimensions, data types, and descriptive statistics.
+- Understand dataset dimensions, data types, and descriptive statistics.
 - Check missing values and duplicate records.
 - Visualize the distribution of the three wine classes.
 - Explore numerical feature distributions and skewness.
@@ -39,45 +39,32 @@ Python 3.10+, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Jupyter Notebook
 ```bash
 git clone https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis.git
 cd Exploratory-Data-Analysis
-
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python src/eda.py
 ```
 
-To run the full notebook, open `notebooks/01_exploratory_data_analysis.ipynb` in Jupyter or upload it to Google Colab, then run the cells from top to bottom.
+To run the full notebook, open `notebooks/01_exploratory_data_analysis.ipynb` in Jupyter or Google Colab and run the cells from top to bottom.
 
 ## Repository structure
 
 ```text
 Exploratory-Data-Analysis/
-├── docs/
-│   └── INTERVIEW_QA.md
-├── notebooks/
-│   └── 01_exploratory_data_analysis.ipynb
-├── src/
-│   └── eda.py
-├── .gitignore
+├── docs/INTERVIEW_QA.md
+├── notebooks/01_exploratory_data_analysis.ipynb
+├── screenshots/README.md
+├── src/eda.py
+├── .github/workflows/python-checks.yml
+├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
 
 ## Outputs
 
-Running the notebook or script creates an `outputs/` folder containing analysis artifacts such as:
-
-- Descriptive statistics and class-count CSV files
-- Class-wise feature means and correlation matrix
-- Class distribution and feature distribution charts
-- Correlation heatmap and alcohol-by-class boxplot
-- Text-based EDA summary
-
-Generated outputs are excluded from Git by `.gitignore`; run the analysis to reproduce them.
+Running the notebook or script creates an `outputs/` folder with descriptive statistics, class counts, class-wise feature means, a correlation matrix, charts, and a text summary. Generated outputs are excluded from Git; run the analysis to reproduce them.
 
 ## Methodology
 
@@ -89,25 +76,29 @@ Generated outputs are excluded from Git by `.gitignore`; run the analysis to rep
 6. Screen numerical features for IQR-based outlier flags.
 7. Export charts and summary tables for review.
 
-## Important interpretation notes
+## Interpretation notes
 
 - Correlation indicates association, not causation.
 - IQR outlier flags are candidates for investigation, not automatic deletion instructions.
-- This repository is an EDA project; it does not claim to be a trained or deployed prediction model.
+- This is an EDA project; it does not claim to be a trained or deployed prediction model.
 - Run the notebook in your own environment to reproduce the outputs.
+
+## Screenshots
+
+See [screenshot capture instructions](screenshots/README.md). Only genuine captures from a completed local run belong here.
 
 ## Interview preparation
 
-See [Interview and Viva Questions](docs/INTERVIEW_QA.md) for concise explanations of the methods, findings, and limitations.
-
-## License
-
-This repository is provided for educational and portfolio purposes.
+See [Interview and Viva Questions](docs/INTERVIEW_QA.md).
 
 ## Portfolio overview
 
-See [PORTFOLIO.md](PORTFOLIO.md) for the central index of all four Data Science projects.
+See [PORTFOLIO.md](PORTFOLIO.md) for the central index of the Data Science projects.
 
-## Automated reproducibility and output artifacts
+## Automated checks and reproducibility
 
-The GitHub Actions workflow runs the complete EDA script on every push and pull request, verifies the expected CSV, text, and PNG outputs, and uploads the generated `outputs/` directory as an Actions artifact named `eda-analysis-outputs`. Open the [Actions workflow](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml), select a successful run, and download the artifact from its **Artifacts** section.
+GitHub Actions runs the EDA script, validates expected outputs, and uploads generated artifacts on pushes and pull requests. See the [Actions workflow](https://github.com/Mariyalaraghubhavesh1/Exploratory-Data-Analysis/actions/workflows/python-checks.yml).
+
+## License
+
+Distributed under the [MIT License](LICENSE).
